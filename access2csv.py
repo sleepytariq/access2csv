@@ -82,7 +82,7 @@ def main() -> None:
             errors = 0
 
             for line in input:
-                line = line.rstrip("\n")
+                line = line.rstrip("\r\n")
                 try:
                     match = pattern.match(line).groupdict()
                 except AttributeError:
