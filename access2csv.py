@@ -53,7 +53,11 @@ def main() -> None:
 
     try:
         with (
-            fileinput.input(files=args.input) as input,
+            fileinput.input(
+                files=args.input,
+                encoding="utf-8",
+                errors="backslashreplace",
+            ) as input,
             open(args.output, "w", encoding="utf-8", newline="") as output,
             tempfile.TemporaryFile("w+") as temperrfile,
         ):
