@@ -59,7 +59,7 @@ def main() -> None:
                 errors="backslashreplace",
             ) as input,
             open(args.output, "w", encoding="utf-8", newline="") as output,
-            tempfile.TemporaryFile("w+") as temperrfile,
+            tempfile.TemporaryFile("w+", encoding="utf-8") as temperrfile,
         ):
             # fmt: off
             pattern = re.compile(r"^(?P<Host>\S+)\s(?P<Clientid>[\S]+)\s(?P<Userid>[\S]+)\s\[(?P<Timestamp>\d{2}\/[A-Za-z]{3}\/\d{4}:\d{2}\:\d{2}\:\d{2}\s[+-]\d{4})\]\s\"(?P<Method>[A-Z]{3,7})\s(?P<Resource>[\S]+)\s(?P<Protocol>HTTP\/\d(?:\.\d)?)\"\s(?P<Status>\d{3})\s(?P<Size>\-|\d+)\s\"(?P<Referer>[^\"]*)\"\s\"(?P<Useragent>[^\"]*)\"$")
@@ -122,7 +122,7 @@ def main() -> None:
 
             if args.error and errors > 0:
                 temperrfile.seek(0)
-                with open(args.error, "w") as errfile:
+                with open(args.error, "w", encoding="utf-8") as errfile:
                     while chunk := temperrfile.read(4096):
                         errfile.write(chunk)
 
