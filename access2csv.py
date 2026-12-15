@@ -99,9 +99,20 @@ def main() -> None:
                 if match["Size"] == "-":
                     match["Size"] = 0
 
-                match["Timestamp"] = datetime.strptime(
-                    match["Timestamp"], "%d/%b/%Y:%H:%M:%S %z"
-                ).isoformat()
+                try:
+                    match["Timestamp"] = datetime.strptime(
+                        match["Timestamp"], "%d/%b/%Y:%H:%M:%S %z"
+                    ).isoformat()
+                except ValueError:
+                    print(
+                        input.filename(),
+                        input.filelineno(),
+                        line,
+                        sep=":",
+                        file=temperrfile,
+                    )
+                    errors += 1
+                    continue
 
                 writer.writerow(match)
 
