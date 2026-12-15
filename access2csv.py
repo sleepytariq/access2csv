@@ -127,7 +127,7 @@ def main() -> None:
                         errfile.write(chunk)
 
             print(f"Parsed {len(args.input)} file(s) with {errors} parsing error(s)")
-    except (FileNotFoundError, IOError) as err:
+    except (OSError, FileNotFoundError) as err:
         print(err, file=sys.stderr)
         sys.exit(1)
 
